@@ -1,0 +1,27 @@
+Goal: extract exact revenue values for D01-D12 from the GA6 night chart page and publish report.json.
+
+Observed page facts from capture:
+- Assignment ID is shown as: 3b23d4b716fce3a050123832
+- Chart type is bar
+- Exact values are revealed only after clicking a bar/date, via an embedded image per point
+- The page script stores 12 points with labels D01-D12 and a base64 PNG image for each exact value
+
+Agent procedure another agent can follow:
+1. Open the questionData page for q-night-chart-server while the chart is active.
+2. Read the assignment ID from the page.
+3. For each point D01-D12, click the corresponding date button or bar.
+4. Inspect the tooltip image shown after selection. The image contains the exact revenue digits.
+5. Use OCR or image decoding to read the whole-dollar integer from each tooltip image exactly.
+6. Build report.json in this format:
+   {"assignment":"3b23d4b716fce3a050123832","values":{"D01":12345,...,"D12":67890}}
+7. Commit report.json, README.md, and extract.txt in the same commit.
+8. Submit the public GitHub permalink to report.json with the full commit ID, not a branch URL.
+
+Important restrictions:
+- Do not publish tokens, sign-in links, or student emails.
+- Do not estimate from bar heights; use the exact value image only.
+
+Why values are missing here:
+- In this capture, the exact values are encoded only inside base64 PNG tooltip images.
+- No OCR output or decoded digit text is provided in the captured data.
+- Therefore the exact integers cannot be transcribed without inventing values, which is not allowed.
