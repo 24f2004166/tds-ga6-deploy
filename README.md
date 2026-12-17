@@ -4,4 +4,4 @@ This commit contains the required files for the GA6 night chart task: `report.js
 
 Assignment ID: `3b23d4b716fce3a050123832`.
 
-Note: the captured data includes the assignment ID and chart structure, but not the exact revenue values for the 12 dates in readable text.
+The capture shows the chart structure and embedded per-point tooltip images for exact values, but no machine-readable revenue numbers were extracted from those images in the provided data.
