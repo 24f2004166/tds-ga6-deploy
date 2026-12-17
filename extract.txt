@@ -1,14 +1,14 @@
-Instructions another agent can follow:
-1. Open the GA6 night chart link for question `q-night-chart-server`.
-2. Read the Assignment ID shown on the page.
-3. For each date code D01 to D12, click the bar or date button so the tooltip shows the exact revenue image.
-4. Decode or OCR the digits shown in each embedded tooltip image exactly as whole-dollar integers.
-5. Save `report.json` as a JSON object of the form:
-   {"assignment":"ASSIGNMENT-ID","values":{"D01":12345,...,"D12":67890}}
-6. Commit `report.json`, `README.md`, and `extract.txt` in the same commit.
-7. Submit the public GitHub permalink to `report.json` with the full commit ID, not a branch URL.
+Agent procedure:
+1. Open the GA6 night chart page for question `q-night-chart-server`.
+2. Read the assignment ID from the page.
+3. For each code D01 to D12, click the corresponding bar/date.
+4. Read the exact revenue shown in the tooltip image.
+5. Write `report.json` as JSON: {"assignment":"ASSIGNMENT-ID","values":{"D01":VALUE,...,"D12":VALUE}}.
+6. Commit `report.json`, `README.md`, and `extract.txt` together.
+7. Submit the public GitHub permalink to `report.json` using a full commit ID.
 
-Capture notes from this run:
-- Assignment ID found: 3b23d4b716fce3a050123832
-- Chart type in page script: bar
-- Exact values were not present as text; they were inside embedded PNG tooltip images for each point.
+Capture facts from this run:
+- Assignment ID: 3b23d4b716fce3a050123832
+- Chart type: bar
+- 12 labels present: D01-D12
+- Exact numeric revenues were not captured as text; they are only present inside embedded PNG data URLs per point.
