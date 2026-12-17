@@ -1,28 +1,29 @@
-1. Open the GA6 question link for q-night-chart-server.
+1. Open the GA6 question link for `q-night-chart-server`.
 2. Read the Assignment ID shown on the page.
-3. For each week, click each date button/bar (D01-D06, then D07-D12).
-4. After each click, inspect the tooltip image that shows the exact revenue digits.
-5. Decode the digits from the tooltip image (visually or via OCR/image processing) and record the whole-dollar integer.
-6. Build report.json in the form:
-   {"assignment":"ASSIGNMENT_ID","values":{"D01":12345,...,"D12":67890}}
-7. Commit report.json, README.md, and extract.txt in the same commit.
-8. Submit the public GitHub permalink to report.json using the full commit SHA, not a branch URL.
+3. For Week 1, click D01-D06 one by one; for Week 2, click D07-D12 one by one.
+4. For each selected date, read the exact revenue from the tooltip image labeled `Exact revenue shown in digits`.
+5. Record the whole-dollar integer for each date code.
+6. Build `report.json` exactly as:
+   {"assignment":"ASSIGNMENT_ID","values":{"D01":12345,"D02":67890,"...":"..."}}
+7. Commit `report.json`, `README.md`, and `extract.txt` in the same commit.
+8. Submit the public GitHub permalink to `report.json` using the full commit SHA.
 
-Data observed in this capture:
+Data available in this capture:
 - Assignment ID: 3b23d4b716fce3a050123832
-- Chart type in page script: bar
-- Buckets by label from inline script:
-  D01 14
-  D02 11
-  D03 8
-  D04 18
-  D05 3
-  D06 20
-  D07 3
-  D08 16
-  D09 15
-  D10 8
-  D11 2
-  D12 9
+- Chart type: bar
+- Labels present: D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12
+- Buckets from inline script:
+  D01: 14
+  D02: 11
+  D03: 8
+  D04: 18
+  D05: 3
+  D06: 20
+  D07: 3
+  D08: 16
+  D09: 15
+  D10: 8
+  D11: 2
+  D12: 9
 
-Important: buckets are not the exact revenues. Exact values are only in the tooltip PNG images.
+Important: bucket values are not the exact revenues. Exact revenues must be read from the tooltip PNG digit images.
