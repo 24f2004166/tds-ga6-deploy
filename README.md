@@ -4,4 +4,4 @@ This commit contains `report.json`, `README.md`, and `extract.txt` for the GA6 n
 
 Assignment ID: `3b23d4b716fce3a050123832`
 
-Problem: the exact revenues are only shown inside embedded PNG digit images for each date, and the provided capture includes those images but no decoded numeric values. Without image decoding/OCR from the PNGs, the exact whole-dollar values cannot be recovered from the supplied text/SVG/network data alone.
+The provided capture shows the assignment ID and 12 date labels, plus bucket heights and embedded tooltip PNG images for each date. However, the exact whole-dollar revenues are only present as digits inside those PNG images and are not decoded into text anywhere in the supplied capture.
