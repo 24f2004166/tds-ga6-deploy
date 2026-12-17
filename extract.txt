@@ -1,18 +1,19 @@
-1. Open the GA6 question link for `q-night-chart-server`.
-2. Read the Assignment ID shown on the page.
-3. For Week 1, click D01-D06 one by one; for Week 2, click D07-D12 one by one.
-4. For each selected date, read the exact revenue from the tooltip image labeled `Exact revenue shown in digits`.
-5. Record the whole-dollar integer for each date code.
-6. Build `report.json` exactly as:
-   {"assignment":"ASSIGNMENT_ID","values":{"D01":12345,"D02":67890,"...":"..."}}
-7. Commit `report.json`, `README.md`, and `extract.txt` in the same commit.
-8. Submit the public GitHub permalink to `report.json` using the full commit SHA.
+1. Open the GA6 night chart question page.
+2. Open the chart for question `q-night-chart-server`.
+3. Read the Assignment ID shown on the page.
+4. Select Week 1 and click D01 to D06 one by one.
+5. Select Week 2 and click D07 to D12 one by one.
+6. For each selected date, read the exact whole-dollar revenue from the tooltip image shown beside the label.
+7. Create `report.json` in this exact format:
+   {"assignment":"ASSIGNMENT_ID","values":{"D01":12345,"D02":67890,"D03":11111,"D04":22222,"D05":33333,"D06":44444,"D07":55555,"D08":66666,"D09":77777,"D10":88888,"D11":99999,"D12":10101}}
+8. Commit `report.json`, `README.md`, and `extract.txt` in the same commit.
+9. Submit the public GitHub permalink to `report.json` using the full commit SHA, not a branch link.
 
-Data available in this capture:
+Captured structured data from this chart:
 - Assignment ID: 3b23d4b716fce3a050123832
 - Chart type: bar
-- Labels present: D01 D02 D03 D04 D05 D06 D07 D08 D09 D10 D11 D12
-- Buckets from inline script:
+- Labels: D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12
+- Buckets from page script:
   D01: 14
   D02: 11
   D03: 8
@@ -26,4 +27,4 @@ Data available in this capture:
   D11: 2
   D12: 9
 
-Important: bucket values are not the exact revenues. Exact revenues must be read from the tooltip PNG digit images.
+Important: bucket values are not the exact revenues. The exact revenues must be extracted from the embedded tooltip digit PNGs.
