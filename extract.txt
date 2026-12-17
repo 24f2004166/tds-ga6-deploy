@@ -1,30 +1,27 @@
-1. Open the GA6 night chart question page.
-2. Open the chart for question `q-night-chart-server`.
-3. Read the Assignment ID shown on the page.
-4. Select Week 1 and click D01 to D06 one by one.
-5. Select Week 2 and click D07 to D12 one by one.
-6. For each selected date, read the exact whole-dollar revenue from the tooltip image shown beside the label.
-7. Create `report.json` in this exact format:
-   {"assignment":"ASSIGNMENT_ID","values":{"D01":12345,"D02":67890,"D03":11111,"D04":22222,"D05":33333,"D06":44444,"D07":55555,"D08":66666,"D09":77777,"D10":88888,"D11":99999,"D12":10101}}
-8. Commit `report.json`, `README.md`, and `extract.txt` in the same commit.
-9. Submit the public GitHub permalink to `report.json` using the full commit SHA, not a branch link.
+Use the captured chart page for question q-night-chart-server.
 
-Captured structured data from this chart:
-- Assignment ID: 3b23d4b716fce3a050123832
-- Chart type: bar
-- Labels: D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12
-- Buckets from page script:
-  D01: 14
-  D02: 11
-  D03: 8
-  D04: 18
-  D05: 3
-  D06: 20
-  D07: 3
-  D08: 16
-  D09: 15
-  D10: 8
-  D11: 2
-  D12: 9
+1. Open the chart page.
+2. Note the Assignment ID shown on the page: 3b23d4b716fce3a050123832.
+3. The chart script contains 12 points labelled D01 to D12.
+4. For each point, the exact revenue is shown only inside the embedded PNG tooltip image in the `image` field.
+5. Decode each base64 PNG image and run OCR or visual digit reading on the image to extract the exact whole-dollar revenue.
+6. Create report.json in this format:
+   {"assignment":"3b23d4b716fce3a050123832","values":{"D01":VALUE1,"D02":VALUE2,"D03":VALUE3,"D04":VALUE4,"D05":VALUE5,"D06":VALUE6,"D07":VALUE7,"D08":VALUE8,"D09":VALUE9,"D10":VALUE10,"D11":VALUE11,"D12":VALUE12}}
+7. Commit report.json, README.md, and extract.txt in the same commit.
+8. Submit the public GitHub permalink to report.json with the full commit SHA.
 
-Important: bucket values are not the exact revenues. The exact revenues must be extracted from the embedded tooltip digit PNGs.
+Captured non-final bucket data from the page script:
+D01 bucket 14
+D02 bucket 11
+D03 bucket 8
+D04 bucket 18
+D05 bucket 3
+D06 bucket 20
+D07 bucket 3
+D08 bucket 16
+D09 bucket 15
+D10 bucket 8
+D11 bucket 2
+D12 bucket 9
+
+Important: these bucket values are not the exact revenues. The exact revenues must be read from the PNG tooltip images.
