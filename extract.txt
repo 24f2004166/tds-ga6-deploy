@@ -1,11 +1,11 @@
-Goal: extract exact revenue values for D01-D12 from the GA6 night chart page and publish report.json.
+Use the GA6 questionData page for q-night-chart-server.
 
-Observed facts from the provided capture:
+Known data from the capture:
 - Assignment ID: 3b23d4b716fce3a050123832
+- Labels: D01 to D12
 - Chart type: bar
-- Exact values are revealed only after clicking a bar/date, via an embedded image per point
-- The page script contains 12 points D01-D12, each with a base64 PNG image for the exact revenue digits
-- Buckets seen in script:
+- Exact values are shown only in tooltip images after selecting a point
+- Embedded point metadata includes these buckets:
   D01=14
   D02=11
   D03=8
@@ -19,21 +19,15 @@ Observed facts from the provided capture:
   D11=2
   D12=9
 
-Procedure another agent can follow:
-1. Open the active q-night-chart-server questionData page.
+Procedure for another agent:
+1. Open the questionData page while the chart is active.
 2. Read the assignment ID from the page.
-3. For each point D01-D12, click the corresponding date button or bar.
-4. Inspect the tooltip image shown after selection. The image contains the exact revenue digits.
-5. Decode the embedded PNG or run OCR on the tooltip image to read the whole-dollar integer exactly.
-6. Build report.json in this format:
-   {"assignment":"3b23d4b716fce3a050123832","values":{"D01":12345,...,"D12":67890}}
-7. Commit report.json, README.md, and extract.txt in the same commit.
-8. Submit the public GitHub permalink to report.json with the full commit ID.
+3. For each date button D01-D12, click it to reveal the tooltip.
+4. Read the exact whole-dollar revenue from the tooltip image itself.
+5. Create report.json in this format:
+   {"assignment":"3b23d4b716fce3a050123832","values":{"D01":12345,"D02":67890}}
+6. Commit report.json, README.md, and extract.txt together.
+7. Submit the public GitHub permalink to report.json using the full commit ID.
 
-Restrictions:
-- Do not publish tokens, sign-in links, or student emails.
-- Do not estimate from bar heights; use the exact value image only.
-
-Why values are still blank here:
-- The provided capture includes only base64 PNG images for the exact values, not OCR text or decoded numbers.
-- Without decoding those images, exact integers cannot be transcribed without inventing values, which is not allowed.
+Do not publish tokens, sign-in links, or student emails.
+Do not estimate from bucket heights or axes; only use exact tooltip values.
