@@ -1,33 +1,35 @@
-Use the GA6 questionData page for q-night-chart-server.
+Source used: the captured `questionData` page for `q-night-chart-server`.
 
-Known data from the capture:
+Captured facts:
 - Assignment ID: 3b23d4b716fce3a050123832
-- Labels: D01 to D12
 - Chart type: bar
-- Exact values are shown only in tooltip images after selecting a point
-- Embedded point metadata includes these buckets:
-  D01=14
-  D02=11
-  D03=8
-  D04=18
-  D05=3
-  D06=20
-  D07=3
-  D08=16
-  D09=15
-  D10=8
-  D11=2
-  D12=9
+- Dates: D01-D12
+- Embedded metadata for points:
+  D01 bucket 14
+  D02 bucket 11
+  D03 bucket 8
+  D04 bucket 18
+  D05 bucket 3
+  D06 bucket 20
+  D07 bucket 3
+  D08 bucket 16
+  D09 bucket 15
+  D10 bucket 8
+  D11 bucket 2
+  D12 bucket 9
+- Exact revenues are shown only inside tooltip PNG images after selecting each point.
 
-Procedure for another agent:
-1. Open the questionData page while the chart is active.
-2. Read the assignment ID from the page.
-3. For each date button D01-D12, click it to reveal the tooltip.
-4. Read the exact whole-dollar revenue from the tooltip image itself.
-5. Create report.json in this format:
+Procedure another agent can follow:
+1. Open the live `questionData` chart page while active.
+2. Read the Assignment ID from the page.
+3. Click each date button or bar from D01 to D12.
+4. For each selected point, read the exact whole-dollar revenue shown in the tooltip image.
+5. Create `report.json` as:
    {"assignment":"3b23d4b716fce3a050123832","values":{"D01":12345,"D02":67890}}
-6. Commit report.json, README.md, and extract.txt together.
-7. Submit the public GitHub permalink to report.json using the full commit ID.
+6. Commit `report.json`, `README.md`, and `extract.txt` in the same commit.
+7. Submit the public GitHub permalink to `report.json` with the full commit ID.
 
-Do not publish tokens, sign-in links, or student emails.
-Do not estimate from bucket heights or axes; only use exact tooltip values.
+Important:
+- Do not estimate from axis or bucket heights.
+- Do not publish sign-in links, tokens, or student emails.
+- Use only the exact values displayed in the tooltip images.
