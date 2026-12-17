@@ -1,27 +1,14 @@
-Use the captured chart page for question q-night-chart-server.
+Instructions another agent can follow:
+1. Open the GA6 night chart link for question `q-night-chart-server`.
+2. Read the Assignment ID shown on the page.
+3. For each date code D01 to D12, click the bar or date button so the tooltip shows the exact revenue image.
+4. Decode or OCR the digits shown in each embedded tooltip image exactly as whole-dollar integers.
+5. Save `report.json` as a JSON object of the form:
+   {"assignment":"ASSIGNMENT-ID","values":{"D01":12345,...,"D12":67890}}
+6. Commit `report.json`, `README.md`, and `extract.txt` in the same commit.
+7. Submit the public GitHub permalink to `report.json` with the full commit ID, not a branch URL.
 
-1. Open the chart page.
-2. Note the Assignment ID shown on the page: 3b23d4b716fce3a050123832.
-3. The chart script contains 12 points labelled D01 to D12.
-4. For each point, the exact revenue is shown only inside the embedded PNG tooltip image in the `image` field.
-5. Decode each base64 PNG image and run OCR or visual digit reading on the image to extract the exact whole-dollar revenue.
-6. Create report.json in this format:
-   {"assignment":"3b23d4b716fce3a050123832","values":{"D01":VALUE1,"D02":VALUE2,"D03":VALUE3,"D04":VALUE4,"D05":VALUE5,"D06":VALUE6,"D07":VALUE7,"D08":VALUE8,"D09":VALUE9,"D10":VALUE10,"D11":VALUE11,"D12":VALUE12}}
-7. Commit report.json, README.md, and extract.txt in the same commit.
-8. Submit the public GitHub permalink to report.json with the full commit SHA.
-
-Captured non-final bucket data from the page script:
-D01 bucket 14
-D02 bucket 11
-D03 bucket 8
-D04 bucket 18
-D05 bucket 3
-D06 bucket 20
-D07 bucket 3
-D08 bucket 16
-D09 bucket 15
-D10 bucket 8
-D11 bucket 2
-D12 bucket 9
-
-Important: these bucket values are not the exact revenues. The exact revenues must be read from the PNG tooltip images.
+Capture notes from this run:
+- Assignment ID found: 3b23d4b716fce3a050123832
+- Chart type in page script: bar
+- Exact values were not present as text; they were inside embedded PNG tooltip images for each point.
