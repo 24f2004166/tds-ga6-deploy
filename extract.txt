@@ -1,17 +1,29 @@
 Procedure another agent can follow:
-1. Open the GA6 question page for `q-night-chart-server`.
+1. Open the GA6 page for question `q-night-chart-server`.
 2. Open the chart page.
-3. Read the assignment ID from the page.
-4. For each date code `D01` to `D12`, click the corresponding bar or date button.
+3. Read the assignment ID shown on the page.
+4. For Week 1 and Week 2, click each bar or each date button `D01` to `D12`.
 5. Read the exact whole-dollar revenue from the tooltip image shown after selection.
-6. Create `report.json` as a JSON object of the form:
-   {"assignment":"ASSIGNMENT-ID","values":{"D01":VALUE,...,"D12":VALUE}}
-7. Commit `report.json`, `README.md`, and `extract.txt` in the same commit.
-8. Submit the public GitHub permalink to `report.json` using the full commit ID.
+6. Create `report.json` as a JSON object like:
+   {"assignment":"ASSIGNMENT-ID","values":{"D01":VALUE,"D02":VALUE,"D03":VALUE,"D04":VALUE,"D05":VALUE,"D06":VALUE,"D07":VALUE,"D08":VALUE,"D09":VALUE,"D10":VALUE,"D11":VALUE,"D12":VALUE}}
+7. Include `README.md` and `extract.txt` in the same commit.
+8. Commit and submit the public GitHub permalink to `report.json` with the full commit ID.
 
 Facts available in this capture:
 - Assignment ID: 3b23d4b716fce3a050123832
 - Chart type: bar
-- Labels present: D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12
-- Buckets present in page script: D01=14, D02=11, D03=8, D04=18, D05=3, D06=20, D07=3, D08=16, D09=15, D10=8, D11=2, D12=9
-- Exact revenues were intended to be read from embedded PNG tooltip images, but those numbers were not captured as machine-readable text in the provided evidence.
+- Labels: D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12
+- Buckets from page script:
+  D01=14
+  D02=11
+  D03=8
+  D04=18
+  D05=3
+  D06=20
+  D07=3
+  D08=16
+  D09=15
+  D10=8
+  D11=2
+  D12=9
+- Exact revenues are encoded only inside embedded PNG tooltip images in the supplied evidence.
