@@ -1,29 +1,22 @@
-Procedure another agent can follow:
-1. Open the GA6 page for question `q-night-chart-server`.
-2. Open the chart page.
-3. Read the assignment ID shown on the page.
-4. For Week 1 and Week 2, click each bar or each date button `D01` to `D12`.
-5. Read the exact whole-dollar revenue from the tooltip image shown after selection.
-6. Create `report.json` as a JSON object like:
-   {"assignment":"ASSIGNMENT-ID","values":{"D01":VALUE,"D02":VALUE,"D03":VALUE,"D04":VALUE,"D05":VALUE,"D06":VALUE,"D07":VALUE,"D08":VALUE,"D09":VALUE,"D10":VALUE,"D11":VALUE,"D12":VALUE}}
-7. Include `README.md` and `extract.txt` in the same commit.
-8. Commit and submit the public GitHub permalink to `report.json` with the full commit ID.
+How to extract the exact values (instructions another agent can follow)
 
-Facts available in this capture:
-- Assignment ID: 3b23d4b716fce3a050123832
-- Chart type: bar
-- Labels: D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12
-- Buckets from page script:
-  D01=14
-  D02=11
-  D03=8
-  D04=18
-  D05=3
-  D06=20
-  D07=3
-  D08=16
-  D09=15
-  D10=8
-  D11=2
-  D12=9
-- Exact revenues are encoded only inside embedded PNG tooltip images in the supplied evidence.
+1. Open the chart page from the GA6 question's "Open your chart" link in a browser.
+   (The link is personal and signed; do not publish it.)
+2. Note the Assignment ID shown under the title.
+3. The chart shows 4 dates at a time. The "Date range (zoom)" dropdown has three
+   ranges: D01-D04, D05-D08, D09-D12.
+4. For each range: select it in the dropdown, then click each date button (D01, D02, ...).
+   The status line below the buttons shows "Dnn · USD" followed by the exact value,
+   drawn as an image of digits (not text).
+5. Read the digits from that image (zoom in / OCR / vision model). Cross-check each value
+   against the point's height on the chart to catch misreads (e.g. 3 vs 8).
+6. Write report.json as:
+   {"assignment": "<Assignment ID>", "values": {"D01": <int>, ..., "D12": <int>}}
+   Values are whole-dollar integers.
+7. Commit report.json, README.md and extract.txt together; submit the link to report.json
+   using the full commit ID (https://github.com/OWNER/REPO/blob/<COMMIT_SHA>/report.json).
+
+Values read for this assignment, with a chart sanity check:
+D01 86549 (~85k)  D02 15100 (~15k)  D03 50730 (~50k)  D04 53877 (~55k)
+D05 75641 (~75k)  D06 75992 (~75k)  D07 71580 (~70k)  D08 38298 (~40k)
+D09 84025 (~85k)  D10 33818 (~35k)  D11 91386 (~90k)  D12 97516 (~100k)
